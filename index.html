@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factors that Influence Students Using Artificial Intelligence for Illustration and Design — Capstone 2</title>
+  <style>
+    :root {
+      --bg-dark: #060813;
+      --panel-bg: rgba(12, 18, 36, 0.88);
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2a85;
+      --neon-purple: #9d4edd;
+      --neon-green: #00ff9d;
+      --neon-amber: #ffbe0b;
+      --text-main: #eef6ff;
+      --text-muted: #9bb0d1;
+      --border-glow: rgba(0, 245, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(255, 42, 133, 0.16), transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
+      padding: 24px 16px 80px;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* Subtle VR / Cyber Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .vr-stage {
+      max-width: 980px;
+      margin: 0 auto;
+      transition: transform 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    body.vr-active .vr-stage {
+      transform: rotateX(var(--vr-rx, 2deg)) rotateY(var(--vr-ry, -2deg)) scale(1.01);
+    }
+
+    /* Header & Telemetry Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 24px rgba(0, 245, 255, 0.14);
+    }
+
+    .quota-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid var(--neon-cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
+    }
+
+    .quota-badge.full {
+      background: rgba(0, 255, 157, 0.14);
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.45);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+      color: #fff;
+      background: linear-gradient(135deg, #00b4d8, #7209b7);
+      box-shadow: 0 0 14px rgba(0, 245, 255, 0.28);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.55);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-neon-pink {
+      background: linear-gradient(135deg, #ff2a85, #7209b7);
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.4);
+    }
+
+    .btn-neon-green {
+      background: linear-gradient(135deg, #00b894, #00f5ff);
+      color: #041018;
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.45);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff0055, #990029);
+      box-shadow: 0 0 14px rgba(255, 0, 85, 0.4);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(0, 245, 255, 0.05);
+    }
+
+    .thesis-title {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px rgba(0, 245, 255, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .meta-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .rule-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 42, 133, 0.1);
+      border-left: 4px solid var(--neon-pink);
+      color: #ffd6e8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Stepper / Pages */
+    .page-indicator {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .page-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .page-pill.active {
+      background: rgba(0, 245, 255, 0.16);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.3);
+    }
+
+    .survey-page {
+      display: none;
+    }
+
+    .survey-page.active {
+      display: block;
+      animation: fadePage 0.35s ease;
+    }
+
+    @keyframes fadePage {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-size: 1.15rem;
+      color: var(--neon-amber);
+      margin: 8px 0 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 190, 11, 0.25);
+    }
+
+    .question-box {
+      background: rgba(7, 11, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .question-box.missing-highlight {
+      border-color: var(--neon-pink) !important;
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.5) !important;
+    }
+
+    .question-box.locked-answered {
+      border-color: rgba(0, 255, 157, 0.35);
+    }
+
+    .q-label {
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.45;
+      color: #f4f9ff;
+    }
+
+    .lock-tag {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      vertical-align: middle;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      background: rgba(3, 6, 15, 0.9);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    input:disabled {
+      background: rgba(20, 32, 46, 0.85);
+      color: var(--neon-green);
+      border-color: rgba(0, 255, 157, 0.45);
+      cursor: not-allowed;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .opt-item input:disabled {
+      cursor: not-allowed;
+    }
+
+    .other-input {
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* Likert Table */
+    .likert-wrap {
+      overflow-x: auto;
+    }
+
+    table.likert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.likert-table th,
+    table.likert-table td {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    table.likert-table th {
+      background: rgba(0, 245, 255, 0.12);
+      color: var(--neon-cyan);
+    }
+
+    table.likert-table td.stmt-cell {
+      text-align: left;
+      min-width: 260px;
+    }
+
+    /* Navigation & Final Actions */
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .svg-action-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .svg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(0, 245, 255, 0.12);
+      border: 1.5px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .svg-btn:hover {
+      background: rgba(0, 245, 255, 0.22);
+      box-shadow: 0 0 26px rgba(0, 245, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* History & Researcher Admin */
+    .history-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.history-table th,
+    table.history-table td {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    table.history-table th {
+      background: rgba(157, 78, 221, 0.2);
+      color: #e0aaff;
+    }
+
+    .admin-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 190, 11, 0.08);
+      border: 1px solid rgba(255, 190, 11, 0.35);
+    }
+
+    /* Neon Dialog with 2s Ease Bubble Fade In/Out on Backdrop Click */
+    .neon-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .neon-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .neon-backdrop.bubble-out {
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .neon-dialog {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(10, 15, 32, 0.96);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 22px;
+      padding: 26px;
+      color: #fff;
+      box-shadow:
+        0 0 25px rgba(0, 245, 255, 0.55),
+        0 0 55px rgba(255, 42, 133, 0.35);
+      transform: scale(0.92);
+      opacity: 0;
+      transition: transform 2s ease, opacity 2s ease, box-shadow 2s ease;
+    }
+
+    .neon-backdrop.show .neon-dialog {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .neon-backdrop.bubble-out .neon-dialog {
+      transform: scale(0.75);
+      opacity: 0;
+      box-shadow: 0 0 80px rgba(0, 245, 255, 0.9), 0 0 120px rgba(255, 42, 133, 0.7);
+    }
+
+    .neon-dialog.celebration {
+      border-color: var(--neon-green);
+      box-shadow:
+        0 0 30px rgba(0, 255, 157, 0.75),
+        0 0 70px rgba(0, 245, 255, 0.5);
+    }
+
+    .dialog-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px rgba(0, 245, 255, 0.7);
+    }
+
+    .neon-dialog.celebration .dialog-title {
+      color: var(--neon-green);
+      text-shadow: 0 0 16px rgba(0, 255, 157, 0.8);
+    }
+
+    .dialog-body {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      color: #eaf6ff;
+    }
+
+    .dialog-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0;
+      }
+      body::before,
+      .top-bar,
+      .page-indicator,
+      .nav-row,
+      .admin-box,
+      #historyCard,
+      .neon-backdrop {
+        display: none !important;
+      }
+      .survey-page {
+        display: block !important;
+      }
+      .card {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vr-stage" id="vrStage">
+    <!-- Top Telemetry & VR Controls -->
+    <div class="top-bar">
+      <div class="quota-badge" id="quotaBadge">
+        Respondents: <span id="respCount">0</span> / 100
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn" id="vrToggleBtn">VR HUD Mode: OFF</button>
+        <button type="button" class="btn btn-neon-pink" id="jumpHistoryBtn">View Offline History</button>
+      </div>
+    </div>
+
+    <!-- Thesis & Survey Header -->
+    <div class="card">
+      <h1 class="thesis-title">
+        Factors that Influence Students Using Artificial Intelligence for Illustration and Design
+      </h1>
+      <p class="meta-sub">
+        <strong>Researcher:</strong> Ian Patrick C. Batungbacal &nbsp;|&nbsp;
+        <strong>Student Number:</strong> 2021-1-02203 &nbsp;|&nbsp;
+        <strong>Course:</strong> AB Multimedia Arts<br />
+        <strong>Capstone 2 Defense Project:</strong> Interactive Survey &amp; Physical Product Showcase
+      </p>
+      <div class="rule-banner">
+        <strong>Strict Survey Rules:</strong> Sagutan lahat ng tanong nang walang blanko bago i-click ang <strong>"Done Answering All"</strong>.
+        Kapag nasagot na at na-lock ang sagot sa box, <strong>bawal nang magpalit o mag-erase</strong> (1 answer is enough unless sinabi na multiple selection / "Select all that apply"; bawal pa rin ang erasure kapag na-lock na).
+        Kabuuang quota ay <strong>100 respondents</strong>—hindi pa kumpleto ang survey drive hangga't hindi umaabot sa 100, at bawal nang lumagpas kapag eksaktong 100 na.
+      </div>
+    </div>
+
+    <!-- Page Selector Pills -->
+    <div class="page-indicator" id="pagePills"></div>
+
+    <!-- Survey Form -->
+    <form id="surveyForm" class="card" novalidate>
+      <!-- PAGE 1: Respondent Info & Part 1 Section 1 -->
+      <div class="survey-page active" data-page="1">
+        <h2 class="section-heading">Page 1 — Respondent Profile &amp; Part 1: Section 1 (Demographic Information)</h2>
+        <p class="meta-sub" style="margin-bottom:14px;">
+          Survey Questionnaire (Part 1): Please provide answers in blank spaces provided. For questions with multiple choice, please check appropriate answer.
+        </p>
+
+        <div class="question-box" data-qid="resp_name">
+          <div class="q-label">Respondent Name (Full Name — gagamitin sa downloaded file name):</div>
+          <input type="text" id="resp_name" class="lockable-text" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="question-box" data-qid="resp_student_no">
+          <div class="q-label">Student Number:</div>
+          <input type="text" id="resp_student_no" class="lockable-text" placeholder="e.g., 2021-1-XXXXX" required />
+        </div>
+
+        <div class="question-box" data-qid="resp_course">
+          <div class="q-label">Course:</div>
+          <input type="text" id="resp_course" class="lockable-text" placeholder="Enter your course" required />
+        </div>
+
+        <div class="question-box" data-qid="resp_year">
+          <div class="q-label">Year:</div>
+          <input type="text" id="resp_year" class="lockable-text" placeholder="Enter your year level" required />
+        </div>
+
+        <div class="question-box" data-qid="q1_1">
+          <div class="q-label">1.1. Age:</div>
+          <input type="number" id="q1_1" class="lockable-text" min="10" max="99" placeholder="Enter your age" required />
+        </div>
+
+        <div class="question-box" data-qid="q1_2">
+          <div class="q-label">1.2. Gender:</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q1_2" value="Male" class="lockable-radio" /> Male</label>
+            <label class="opt-item"><input type="radio" name="q1_2" value="Female" class="lockable-radio" /> Female</label>
+            <label class="opt-item"><input type="radio" name="q1_2" value="Prefer not to say" class="lockable-radio" /> Prefer not to say</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q1_3">
+          <div class="q-label">1.3 How frequently do you use Artificial Intelligence (AI) for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q1_3" value="Daily" class="lockable-radio" /> Daily</label>
+            <label class="opt-item"><input type="radio" name="q1_3" value="Weekly" class="lockable-radio" /> Weekly</label>
+            <label class="opt-item"><input type="radio" name="q1_3" value="Monthly" class="lockable-radio" /> Monthly</label>
+            <label class="opt-item"><input type="radio" name="q1_3" value="Rarely" class="lockable-radio" /> Rarely</label>
+            <label class="opt-item"><input type="radio" name="q1_3" value="Never" class="lockable-radio" /> Never</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: Part 1 Section 2 (2.1 - 2.5) -->
+      <div class="survey-page" data-page="2">
+        <h2 class="section-heading">Page 2 — Part 1: Section 2 (Artificial Intelligence Usage Patterns)</h2>
+
+        <div class="question-box" data-qid="q2_1">
+          <div class="q-label">2.1. On average, how many hours per week do you use AI for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_1" value="1 - 4 hours" class="lockable-radio" /> 1 - 4 hours</label>
+            <label class="opt-item"><input type="radio" name="q2_1" value="5 - 9 hours" class="lockable-radio" /> 5 - 9 hours</label>
+            <label class="opt-item"><input type="radio" name="q2_1" value="10 or more hours" class="lockable-radio" /> 10 or more hours</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q2_2">
+          <div class="q-label">2.2. What types of educational content do you use Artificial Intelligence? (Select all that apply)</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Design" class="lockable-check" /> Design</label>
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Drawing" class="lockable-check" /> Drawing</label>
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Illustration" class="lockable-check" /> Illustration</label>
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Note taking" class="lockable-check" /> Note taking</label>
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Lecture recordings" class="lockable-check" /> Lecture recordings</label>
+            <label class="opt-item"><input type="checkbox" name="q2_2" value="Other" id="q2_2_other_chk" class="lockable-check" /> Other (please specify):</label>
+          </div>
+          <input type="text" id="q2_2_other_txt" class="lockable-text other-input" placeholder="Specify other educational content..." />
+        </div>
+
+        <div class="question-box" data-qid="q2_3">
+          <div class="q-label">2.3. What do you typically use to access Artificial Intelligence? (Select all that apply)</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="checkbox" name="q2_3" value="Desktop/laptop computer" class="lockable-check" /> Desktop/laptop computer</label>
+            <label class="opt-item"><input type="checkbox" name="q2_3" value="Smartphone" class="lockable-check" /> Smartphone</label>
+            <label class="opt-item"><input type="checkbox" name="q2_3" value="Tablet" class="lockable-check" /> Tablet</label>
+            <label class="opt-item"><input type="checkbox" name="q2_3" value="Other" id="q2_3_other_chk" class="lockable-check" /> Other (please specify):</label>
+          </div>
+          <input type="text" id="q2_3_other_txt" class="lockable-text other-input" placeholder="Specify other device..." />
+        </div>
+
+        <div class="question-box" data-qid="q2_4">
+          <div class="q-label">2.4 What is your proficiency in using Artificial Intelligence for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_4" value="Beginner" class="lockable-radio" /> Beginner</label>
+            <label class="opt-item"><input type="radio" name="q2_4" value="Intermediate" class="lockable-radio" /> Intermediate</label>
+            <label class="opt-item"><input type="radio" name="q2_4" value="Expert" class="lockable-radio" /> Expert</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q2_5">
+          <div class="q-label">2.5 Which free AI are you using for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_5" value="ChatGPT" class="lockable-radio" /> ChatGPT</label>
+            <label class="opt-item"><input type="radio" name="q2_5" value="Google Gemini" class="lockable-radio" /> Google Gemini</label>
+            <label class="opt-item"><input type="radio" name="q2_5" value="Canva" class="lockable-radio" /> Canva</label>
+            <label class="opt-item"><input type="radio" name="q2_5" value="Adobe Firefly" class="lockable-radio" /> Adobe Firefly</label>
+            <label class="opt-item"><input type="radio" name="q2_5" value="Other" id="q2_5_other_rad" class="lockable-radio" /> Other (please specify):</label>
+          </div>
+          <input type="text" id="q2_5_other_txt" class="lockable-text other-input" placeholder="Specify other free AI..." />
+        </div>
+      </div>
+
+      <!-- PAGE 3: Part 1 Section 2 (2.6 - 2.9) & Section 3 (3.1) -->
+      <div class="survey-page" data-page="3">
+        <h2 class="section-heading">Page 3 — Part 1: Section 2 (cont.) &amp; Section 3 (Reasons for Using AI)</h2>
+
+        <div class="question-box" data-qid="q2_6">
+          <div class="q-label">2.6 Rank the following AI according to your preference. (1 - Most preferred, 5 - Not preferred)</div>
+          <div class="options-grid">
+            <label class="opt-item">ChatGPT: <input type="number" min="1" max="5" id="q2_6_chatgpt" class="lockable-text" style="width:75px;" placeholder="1-5" /></label>
+            <label class="opt-item">Google Gemini: <input type="number" min="1" max="5" id="q2_6_gemini" class="lockable-text" style="width:75px;" placeholder="1-5" /></label>
+            <label class="opt-item">Canva: <input type="number" min="1" max="5" id="q2_6_canva" class="lockable-text" style="width:75px;" placeholder="1-5" /></label>
+            <label class="opt-item">Adobe Firefly: <input type="number" min="1" max="5" id="q2_6_firefly" class="lockable-text" style="width:75px;" placeholder="1-5" /></label>
+            <label class="opt-item">Other (please specify): <input type="text" id="q2_6_other_name" class="lockable-text" style="width:140px;" placeholder="AI name" /> Rank: <input type="number" min="1" max="5" id="q2_6_other_rank" class="lockable-text" style="width:75px;" placeholder="1-5" /></label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q2_7">
+          <div class="q-label">2.7 Why are you using AI for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_7" value="Accomplish more tasks in less time" class="lockable-radio" /> Accomplish more tasks in less time</label>
+            <label class="opt-item"><input type="radio" name="q2_7" value="Evaluate and select best designs" class="lockable-radio" /> Evaluate and select best designs</label>
+            <label class="opt-item"><input type="radio" name="q2_7" value="I am a beginner" class="lockable-radio" /> I am a beginner</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q2_8">
+          <div class="q-label">2.8 What percentage of your creative illustrations and designs comes from AI?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_8" value="76-90%" class="lockable-radio" /> 76-90%</label>
+            <label class="opt-item"><input type="radio" name="q2_8" value="51-75%" class="lockable-radio" /> 51-75%</label>
+            <label class="opt-item"><input type="radio" name="q2_8" value="26-50%" class="lockable-radio" /> 26-50%</label>
+            <label class="opt-item"><input type="radio" name="q2_8" value="0-25%" class="lockable-radio" /> 0-25%</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="q2_9">
+          <div class="q-label">2.9 What percentage of your creative illustrations and designs are original meaning ONLY by yourself and NOT by AI?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="q2_9" value="76-90%" class="lockable-radio" /> 76-90%</label>
+            <label class="opt-item"><input type="radio" name="q2_9" value="51-75%" class="lockable-radio" /> 51-75%</label>
+            <label class="opt-item"><input type="radio" name="q2_9" value="26-50%" class="lockable-radio" /> 26-50%</label>
+            <label class="opt-item"><input type="radio" name="q2_9" value="0-25%" class="lockable-radio" /> 0-25%</label>
+          </div>
+        </div>
+
+        <h2 class="section-heading">Section 3: Reasons for using Artificial Intelligence</h2>
+        <div class="question-box" data-qid="q3_1">
+          <div class="q-label">3.1. What motivates you to use Artificial Intelligence for illustration and design? (Select all that apply)</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Speed" class="lockable-check" /> Speed</label>
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Convenience" class="lockable-check" /> Convenience</label>
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Complementary to traditional learning methods" class="lockable-check" /> Complementary to traditional learning methods</label>
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Improves learning" class="lockable-check" /> Improves learning</label>
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Free" class="lockable-check" /> Free</label>
+            <label class="opt-item"><input type="checkbox" name="q3_1" value="Other" id="q3_1_other_chk" class="lockable-check" /> Other (please specify):</label>
+          </div>
+          <input type="text" id="q3_1_other_txt" class="lockable-text other-input" placeholder="Specify other motivation..." />
+        </div>
+      </div>
+
+      <!-- PAGE 4: Survey Questionnaire (Part 2, Items 1-5) -->
+      <div class="survey-page" data-page="4">
+        <h2 class="section-heading">Page 4 — Survey Questionnaire (Part 2): Factors that Influence Students Using ChatGPT for Illustration and Design</h2>
+
+        <div class="question-box" data-qid="p2_1">
+          <div class="q-label">1. How many years have you been using Artificial Intelligence (AI) for illustration and design?</div>
+          <input type="text" id="p2_1" class="lockable-text" placeholder="Enter number of years" required />
+        </div>
+
+        <div class="question-box" data-qid="p2_2">
+          <div class="q-label">2. What is your level of proficiency in using Artificial Intelligence (AI) for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="p2_2" value="Beginner" class="lockable-radio" /> Beginner</label>
+            <label class="opt-item"><input type="radio" name="p2_2" value="Intermediate" class="lockable-radio" /> Intermediate</label>
+            <label class="opt-item"><input type="radio" name="p2_2" value="Expert" class="lockable-radio" /> Expert</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="p2_3">
+          <div class="q-label">3. How frequently do you use Artificial Intelligence (AI) for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="p2_3" value="Daily" class="lockable-radio" /> Daily</label>
+            <label class="opt-item"><input type="radio" name="p2_3" value="Once a week" class="lockable-radio" /> Once a week</label>
+            <label class="opt-item"><input type="radio" name="p2_3" value="Twice a week" class="lockable-radio" /> Twice a week</label>
+            <label class="opt-item"><input type="radio" name="p2_3" value="Thrice a week" class="lockable-radio" /> Thrice a week</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="p2_4">
+          <div class="q-label">4. How many hours do you use Artificial Intelligence (AI) for illustration and design in a day?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="p2_4" value="1 hour" class="lockable-radio" /> 1 hour</label>
+            <label class="opt-item"><input type="radio" name="p2_4" value="2 hours" class="lockable-radio" /> 2 hours</label>
+            <label class="opt-item"><input type="radio" name="p2_4" value="3 hours" class="lockable-radio" /> 3 hours</label>
+            <label class="opt-item"><input type="radio" name="p2_4" value="4 or more hours" class="lockable-radio" /> 4 or more hours</label>
+          </div>
+        </div>
+
+        <div class="question-box" data-qid="p2_5">
+          <div class="q-label">5. How many years have you been using Artificial Intelligence (AI) for illustration and design?</div>
+          <div class="options-grid">
+            <label class="opt-item"><input type="radio" name="p2_5" value="1 year" class="lockable-radio" /> 1 year</label>
+            <label class="opt-item"><input type="radio" name="p2_5" value="2 years" class="lockable-radio" /> 2 years</label>
+            <label class="opt-item"><input type="radio" name="p2_5" value="3 years" class="lockable-radio" /> 3 years</label>
+            <label class="opt-item"><input type="radio" name="p2_5" value="> 4 years" class="lockable-radio" /> &gt; 4 years</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 5: Likert Scale Statements 1 to 15 -->
+      <div class="survey-page" data-page="5">
+        <h2 class="section-heading">Page 5 — Likert Scale Statements (Items 1 to 15)</h2>
+        <p class="meta-sub" style="margin-bottom:14px;">
+          Direction: Please put a check mark in the box that corresponds to your answer.<br />
+          Scale: <strong>1</strong> - Strongly disagree, <strong>2</strong> - Disagree, <strong>3</strong> - Uncertain, <strong>4</strong> - Agree, <strong>5</strong> - Strongly Agree
+        </p>
+        <div class="likert-wrap">
+          <table class="likert-table" id="likertTable1">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Theme</th>
+                <th>Statement</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+              </tr>
+            </thead>
+            <tbody id="likertBody1"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE 6: Likert Scale Statements 16 to 30 & Theme Legend -->
+      <div class="survey-page" data-page="6">
+        <h2 class="section-heading">Page 6 — Likert Scale Statements (Items 16 to 30) &amp; Theme Reference</h2>
+        <div class="likert-wrap">
+          <table class="likert-table" id="likertTable2">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Theme</th>
+                <th>Statement</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+              </tr>
+            </thead>
+            <tbody id="likertBody2"></tbody>
+          </table>
+        </div>
+
+        <div class="rule-banner" style="margin-top:18px; border-left-color: var(--neon-cyan); background: rgba(0,245,255,0.08); color:#dff9ff;">
+          <strong>Theme Legend:</strong>
+          UP - Perceived Usefulness &amp; Productivity |
+          I - Creativity &amp; Idea Generation |
+          LS - Learning, Skills &amp; Confidence |
+          CR - Concerns &amp; Risks |
+          DQ - Design Assistance &amp; Quality |
+          SI - Social Influence |
+          AF - Accessibility &amp; Facilitating Conditions |
+          TF - Traditional/Freehand Design Preference |
+          ET - Ethical/Transparent Use
+        </div>
+      </div>
+
+      <!-- PAGE 7: Last Page — Done Answering All, SVG Print/PDF & Download All -->
+      <div class="survey-page" data-page="7">
+        <h2 class="section-heading">Page 7 — Final Review, SVG Print / Download &amp; Submission</h2>
+        <p class="meta-sub">
+          I-click ang <strong>Done Answering All</strong> upang i-verify na walang blanko. Kapag na-validate na ang lahat, lalabas ang SVG button at ang <strong>Download All Answer Sheets + Survey Questionnaire</strong> button na ipapangalan ayon sa buong pangalan mo sa 1st page.
+        </p>
+
+        <div style="margin-top:18px;">
+          <button type="button" class="btn btn-neon-pink" id="doneAnsweringBtn">Done Answering All</button>
+        </div>
+
+        <div class="svg-action-panel" id="postValidationActions" style="display:none;">
+          <!-- Clickable SVG Icon Trigger -->
+          <button type="button" class="svg-btn" id="svgPrintBtn" title="Click SVG to open Print / Save as PDF dialog">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>SVG Print / PDF File</span>
+          </button>
+
+          <button type="button" class="btn btn-neon-green" id="downloadAllBtn">
+            Download All Answer Sheets + Survey Questionnaire
+          </button>
+        </div>
+      </div>
+
+      <!-- Page Navigation -->
+      <div class="nav-row">
+        <button type="button" class="btn" id="prevPageBtn">Previous Page</button>
+        <span id="pageStatusText" class="meta-sub">Page 1 of 7</span>
+        <button type="button" class="btn" id="nextPageBtn">Next Page</button>
+      </div>
+    </form>
+
+    <!-- Permanent Offline History & Researcher Admin Card -->
+    <div class="card" id="historyCard">
+      <h2 class="section-heading">Permanent Offline Respondent History (100 Quota Cap)</h2>
+      <p class="meta-sub">
+        Lahat ng nakatapos at nag-download ng file ay naka-save nang permanente sa <code>localStorage</code> kasama ang real-time timestamp kahit offline.
+      </p>
+
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Respondent Name</th>
+              <th>Student No.</th>
+              <th>Course / Year</th>
+              <th>Downloaded File</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Researcher-Only Delete Control -->
+      <div class="admin-box">
+        <strong style="color:var(--neon-amber);">Researcher Removal Control (Ian Patrick Batungbacal Only):</strong>
+        <p class="meta-sub" style="margin:6px 0 10px;">
+          Para makapag-remove ng respondent sakaling sumobra o may i-adjust, ilagay ang pangalang <strong>Ian Patrick Batungbacal</strong> (o <strong>Ian Patrick C. Batungbacal</strong>). Ang ibang pangalan ay hindi pinapayagang mag-delete ng existing records.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="text" id="researcherAuthInput" placeholder="Enter researcher name to unlock delete..." style="max-width:290px;" />
+          <input type="number" id="removeIndexInput" min="1" placeholder="Entry # to remove" style="max-width:160px;" />
+          <button type="button" class="btn btn-danger" id="removeRespondentBtn">Remove Respondent</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Neon Dialog Modal (2s Ease Bubble Fade In/Out on Backdrop Click) -->
+  <div class="neon-backdrop" id="neonBackdrop" aria-hidden="true">
+    <div class="neon-dialog" id="neonDialog">
+      <div class="dialog-title" id="dialogTitle">Notice</div>
+      <div class="dialog-body" id="dialogBody"></div>
+      <div class="dialog-hint">Click outside this dialog box to close with 2s ease neon bubble transition.</div>
+      <button type="button" class="btn" id="closeDialogBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const QUOTA_MAX = 100;
+    const STORAGE_KEY = "capstone2_survey_respondents_v1";
+    const THESIS_TITLE = "Factors that Influence Students Using Artificial Intelligence for Illustration and Design";
+
+    const LIKERT_ITEMS = [
+      { num: 1, theme: "UP", stmt: "Artificial Intelligence helps me create designs more easily." },
+      { num: 2, theme: "UP", stmt: "Artificial Intelligence saves me time when working on illustration and design projects." },
+      { num: 3, theme: "CR", stmt: "Artificial Intelligence helps me come up with new ideas for my illustration and design projects." },
+      { num: 4, theme: "UP", stmt: "Artificial Intelligence makes the design process more convenient for me." },
+      { num: 5, theme: "CR", stmt: "Artificial Intelligence improves the quality of my ideas for illustration and design projects." },
+      { num: 6, theme: "LS", stmt: "Artificial Intelligence helps me create designs even when I have limited design skills." },
+      { num: 7, theme: "UP", stmt: "Artificial Intelligence allows me to complete design tasks faster." },
+      { num: 8, theme: "DQ", stmt: "Artificial Intelligence helps me select appropriate layouts and design elements." },
+      { num: 9, theme: "DQ", stmt: "Artificial Intelligence improves the quality of my designs." },
+      { num: 10, theme: "CR", stmt: "Artificial Intelligence encourages me to experiment with different design ideas." },
+      { num: 11, theme: "UP", stmt: "Artificial Intelligence helps me become more productive when creating visual materials." },
+      { num: 12, theme: "LS", stmt: "Artificial Intelligence makes learning and practice easier." },
+      { num: 13, theme: "LS", stmt: "Artificial Intelligence increases my confidence in creating designs." },
+      { num: 14, theme: "SI", stmt: "My classmates influenced my decision to use Artificial Intelligence for illustration and design." },
+      { num: 15, theme: "SI", stmt: "Recommendations from other students encourage me to use Artificial Intelligence for design tasks." },
+      { num: 16, theme: "CR", stmt: "Artificial Intelligence supports the development of my creativity and creative thinking." },
+      { num: 17, theme: "LS", stmt: "Artificial Intelligence helps improve my digital literacy and digital competence." },
+      { num: 18, theme: "UP", stmt: "Artificial Intelligence helps me complete my illustration and design tasks more effectively." },
+      { num: 19, theme: "CR", stmt: "Artificial Intelligence helps me explore and develop different ideas for my illustration and design projects." },
+      { num: 20, theme: "AF", stmt: "Limited availability of devices can be a challenge when using Artificial Intelligence." },
+      { num: 21, theme: "CR", stmt: "Using Artificial Intelligence helps me be more creative when working on illustration and design projects." },
+      { num: 22, theme: "TF", stmt: "I prefer to use freehand drawing as opposed to Artificial Intelligence" },
+      { num: 23, theme: "AF", stmt: "Artificial Intelligence is convenient to access when I work on illustration and design tasks." },
+      { num: 24, theme: "LS", stmt: "Artificial Intelligence supports my independent learning in illustration and design." },
+      { num: 25, theme: "CR", stmt: "I am concerned that using Artificial Intelligence decreases my sense of originality." },
+      { num: 26, theme: "CR", stmt: "I am concerned that using Artificial Intelligence decreases my creativity." },
+      { num: 27, theme: "CR", stmt: "I am concerned about becoming too dependent on Artificial Intelligence for design tasks." },
+      { num: 28, theme: "CR", stmt: "I am concerned about copyright issues when using Artificial Intelligence for creative work." },
+      { num: 29, theme: "CR", stmt: "I always disclose the use of Artificial Intelligence in my illustration and design tasks." },
+      { num: 30, theme: "ET", stmt: "I intend to continue using Artificial Intelligence for future illustration and design projects." }
+    ];
+
+    let currentPage = 1;
+    const totalPages = 7;
+    let surveyValidated = false;
+    let lastRecordedRespondentId = null;
+
+    // Build Likert Tables (1-15 and 16-30)
+    function renderLikertTables() {
+      const body1 = document.getElementById("likertBody1");
+      const body2 = document.getElementById("likertBody2");
+
+      LIKERT_ITEMS.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.dataset.likertNum = item.num;
+        tr.innerHTML = `
+          <td>${item.num}</td>
+          <td>${item.theme}</td>
+          <td class="stmt-cell">${item.stmt}</td>
+          ${[1, 2, 3, 4, 5].map((val) => `
+            <td>
+              <input type="radio" name="likert_${item.num}" value="${val}" class="lockable-radio" aria-label="Item ${item.num} rating ${val}" />
+            </td>
+          `).join("")}
+        `;
+        if (item.num <= 15) body1.appendChild(tr);
+        else body2.appendChild(tr);
+      });
+    }
+
+    // Build Page Pills
+    function renderPagePills() {
+      const pills = document.getElementById("pagePills");
+      pills.innerHTML = "";
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "page-pill" + (p === currentPage ? " active" : "");
+        btn.textContent = p === totalPages ? "Page 7 (Final)" : `Page ${p}`;
+        btn.addEventListener("click", () => goToPage(p));
+        pills.appendChild(btn);
+      }
+    }
+
+    function goToPage(p) {
+      currentPage = Math.max(1, Math.min(totalPages, p));
+      document.querySelectorAll(".survey-page").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.page) === currentPage);
+      });
+      document.getElementById("pageStatusText").textContent = `Page ${currentPage} of ${totalPages}`;
+      renderPagePills();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Glowing Sound Effect using Web Audio API
+    function playGlowChime(celebration = false) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = celebration ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = celebration ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.12 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.48);
+        });
+      } catch (_) {}
+    }
+
+    // Dialog Box Controls (with 2s Ease Bubble Fade In/Out on Backdrop Click)
+    function openNeonDialog(title, htmlMessage, celebration = false) {
+      const backdrop = document.getElementById("neonBackdrop");
+      const dialog = document.getElementById("neonDialog");
+      backdrop.classList.remove("bubble-out");
+      dialog.classList.toggle("celebration", celebration);
+      document.getElementById("dialogTitle").textContent = title;
+      document.getElementById("dialogBody").innerHTML = htmlMessage;
+      backdrop.classList.add("show");
+      playGlowChime(celebration);
+    }
+
+    function closeNeonDialogWithBubble() {
+      const backdrop = document.getElementById("neonBackdrop");
+      if (!backdrop.classList.contains("show") || backdrop.classList.contains("bubble-out")) return;
+      backdrop.classList.add("bubble-out");
+      setTimeout(() => {
+        backdrop.classList.remove("show", "bubble-out");
+      }, 2000);
+    }
+
+    document.getElementById("neonBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "neonBackdrop") {
+        closeNeonDialogWithBubble();
+      }
+    });
+    document.getElementById("closeDialogBtn").addEventListener("click", closeNeonDialogWithBubble);
+
+    // Lock answered controls permanently (no erasure / no changing once answered)
+    function attachPermanentAnswerLocking() {
+      document.querySelectorAll(".lockable-text").forEach((inp) => {
+        inp.addEventListener("blur", () => {
+          if (inp.value.trim() !== "") {
+            inp.disabled = true;
+            const box = inp.closest(".question-box");
+            if (box) {
+              box.classList.add("locked-answered");
+              addLockBadge(box);
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll(".lockable-radio").forEach((rad) => {
+        rad.addEventListener("change", () => {
+          const name = rad.name;
+          document.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((r) => {
+            r.disabled = true;
+          });
+          const box = rad.closest(".question-box") || rad.closest("tr");
+          if (box) {
+            box.classList.add("locked-answered");
+            if (box.classList.contains("question-box")) addLockBadge(box);
+          }
+        });
+      });
+
+      // Checkboxes: once checked, locking prevents unchecking/erasing that checked choice
+      document.querySelectorAll(".lockable-check").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) {
+            chk.disabled = true;
+            const box = chk.closest(".question-box");
+            if (box) {
+              box.classList.add("locked-answered");
+              addLockBadge(box);
+            }
+          }
+        });
+      });
+    }
+
+    function addLockBadge(box) {
+      if (box.querySelector(".lock-tag")) return;
+      const lbl = box.querySelector(".q-label");
+      if (lbl) {
+        const badge = document.createElement("span");
+        badge.className = "lock-tag";
+        badge.textContent = "LOCKED (NO ERASURE)";
+        lbl.appendChild(badge);
+      }
+    }
+
+    // Strict Blank Validation
+    function validateAllAnswers() {
+      document.querySelectorAll(".missing-highlight").forEach((el) => el.classList.remove("missing-highlight"));
+      const missing = [];
+
+      const requiredTextIds = [
+        ["resp_name", "Respondent Name"],
+        ["resp_student_no", "Student Number"],
+        ["resp_course", "Course"],
+        ["resp_year", "Year"],
+        ["q1_1", "1.1. Age"],
+        ["q2_6_chatgpt", "2.6 Rank — ChatGPT"],
+        ["q2_6_gemini", "2.6 Rank — Google Gemini"],
+        ["q2_6_canva", "2.6 Rank — Canva"],
+        ["q2_6_firefly", "2.6 Rank — Adobe Firefly"],
+        ["p2_1", "Part 2 #1 — Years using AI"]
+      ];
+
+      requiredTextIds.forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        if (!el || el.value.trim() === "") {
+          missing.push(label);
+          const box = el?.closest(".question-box");
+          if (box) box.classList.add("missing-highlight");
+        }
+      });
+
+      const radioGroups = [
+        ["q1_2", "1.2. Gender"],
+        ["q1_3", "1.3. Frequency of AI use"],
+        ["q2_1", "2.1. Hours per week"],
+        ["q2_4", "2.4. Proficiency level"],
+        ["q2_5", "2.5. Free AI used"],
+        ["q2_7", "2.7. Reason for using AI"],
+        ["q2_8", "2.8. Percentage from AI"],
+        ["q2_9", "2.9. Percentage original (NOT by AI)"],
+        ["p2_2", "Part 2 #2 — Proficiency level"],
+        ["p2_3", "Part 2 #3 — Frequency"],
+        ["p2_4", "Part 2 #4 — Hours in a day"],
+        ["p2_5", "Part 2 #5 — Years using AI"]
+      ];
+
+      radioGroups.forEach(([name, label]) => {
+        const checked = document.querySelector(`input[type="radio"][name="${name}"]:checked`);
+        if (!checked) {
+          missing.push(label);
+          const box = document.querySelector(`[data-qid="${name}"]`);
+          if (box) box.classList.add("missing-highlight");
+        }
+      });
+
+      // Checkbox groups ("Select all that apply")
+      ["q2_2", "q3_1"].forEach((grp) => {
+        const anyChk = document.querySelector(`input[type="checkbox"][name="${grp}"]:checked`);
+        if (!anyChk) {
+          missing.push(`${grp.replace("_", ".")} (Select at least one)`);
+          const box = document.querySelector(`[data-qid="${grp}"]`);
+          if (box) box.classList.add("missing-highlight");
+        }
+      });
+
+      // Likert 1 to 30
+      LIKERT_ITEMS.forEach((item) => {
+        const sel = document.querySelector(`input[type="radio"][name="likert_${item.num}"]:checked`);
+        if (!sel) {
+          missing.push(`Likert Item #${item.num}`);
+          const tr = document.querySelector(`tr[data-likert-num="${item.num}"]`);
+          if (tr) tr.classList.add("missing-highlight");
+        }
+      });
+
+      return missing;
+    }
+
+    document.getElementById("doneAnsweringBtn").addEventListener("click", () => {
+      const missing = validateAllAnswers();
+      if (missing.length > 0) {
+        surveyValidated = false;
+        document.getElementById("postValidationActions").style.display = "none";
+        openNeonDialog(
+          "Please answer it all the blanks left",
+          `May <strong>${missing.length}</strong> pang hindi nasasagutan o kulang:<br /><br />` +
+          `<div style="max-height:170px; overflow-y:auto; font-size:0.86rem;">${missing.join(", ")}</div>`
+        );
+        return;
+      }
+
+      surveyValidated = true;
+      document.getElementById("postValidationActions").style.display = "flex";
+      openNeonDialog(
+        "All Answers Complete & Verified",
+        "Kumpleto na lahat ng sagot at walang blanko! Puwede mo nang i-click ang <strong>SVG Print / PDF File</strong> o <strong>Download All Answer Sheets + Survey Questionnaire</strong>."
+      );
+    });
+
+    // Collect full respondent answers
+    function collectAnswers() {
+      const getCheckedList = (name) =>
+        Array.from(document.querySelectorAll(`input[type="checkbox"][name="${name}"]:checked`)).map((c) => c.value);
+
+      const getRadioVal = (name) =>
+        document.querySelector(`input[type="radio"][name="${name}"]:checked`)?.value || "";
+
+      const likertAnswers = {};
+      LIKERT_ITEMS.forEach((item) => {
+        likertAnswers[item.num] = getRadioVal(`likert_${item.num}`);
+      });
+
+      return {
+        respondentName: document.getElementById("resp_name").value.trim(),
+        studentNumber: document.getElementById("resp_student_no").value.trim(),
+        course: document.getElementById("resp_course").value.trim(),
+        year: document.getElementById("resp_year").value.trim(),
+        q1_1: document.getElementById("q1_1").value.trim(),
+        q1_2: getRadioVal("q1_2"),
+        q1_3: getRadioVal("q1_3"),
+        q2_1: getRadioVal("q2_1"),
+        q2_2: getCheckedList("q2_2"),
+        q2_2_other: document.getElementById("q2_2_other_txt").value.trim(),
+        q2_3: getCheckedList("q2_3"),
+        q2_3_other: document.getElementById("q2_3_other_txt").value.trim(),
+        q2_4: getRadioVal("q2_4"),
+        q2_5: getRadioVal("q2_5"),
+        q2_5_other: document.getElementById("q2_5_other_txt").value.trim(),
+        q2_6: {
+          chatgpt: document.getElementById("q2_6_chatgpt").value.trim(),
+          gemini: document.getElementById("q2_6_gemini").value.trim(),
+          canva: document.getElementById("q2_6_canva").value.trim(),
+          firefly: document.getElementById("q2_6_firefly").value.trim(),
+          otherName: document.getElementById("q2_6_other_name").value.trim(),
+          otherRank: document.getElementById("q2_6_other_rank").value.trim()
+        },
+        q2_7: getRadioVal("q2_7"),
+        q2_8: getRadioVal("q2_8"),
+        q2_9: getRadioVal("q2_9"),
+        q3_1: getCheckedList("q3_1"),
+        q3_1_other: document.getElementById("q3_1_other_txt").value.trim(),
+        p2_1: document.getElementById("p2_1").value.trim(),
+        p2_2: getRadioVal("p2_2"),
+        p2_3: getRadioVal("p2_3"),
+        p2_4: getRadioVal("p2_4"),
+        p2_5: getRadioVal("p2_5"),
+        likert: likertAnswers
+      };
+    }
+
+    function formatFullDocumentText(data, timestampStr) {
+      const lines = [
+        "=================================================================",
+        THESIS_TITLE.toUpperCase(),
+        "Researcher: Ian Patrick C. Batungbacal | Student No.: 2021-1-02203 | Course: AB Multimedia Arts",
+        "=================================================================",
+        `Recorded Timestamp: ${timestampStr}`,
+        `Respondent Name: ${data.respondentName}`,
+        `Student Number: ${data.studentNumber}`,
+        `Course: ${data.course}`,
+        `Year: ${data.year}`,
+        "",
+        "--- PART 1: SECTION 1 (DEMOGRAPHIC INFORMATION) ---",
+        `1.1. Age: ${data.q1_1}`,
+        `1.2. Gender: ${data.q1_2}`,
+        `1.3. Frequency of AI use: ${data.q1_3}`,
+        "",
+        "--- PART 1: SECTION 2 (AI USAGE PATTERNS) ---",
+        `2.1. Hours per week: ${data.q2_1}`,
+        `2.2. Educational content: ${data.q2_2.join(", ")} ${data.q2_2_other ? "(Other: " + data.q2_2_other + ")" : ""}`,
+        `2.3. Access devices: ${data.q2_3.join(", ")} ${data.q2_3_other ? "(Other: " + data.q2_3_other + ")" : ""}`,
+        `2.4. Proficiency: ${data.q2_4}`,
+        `2.5. Free AI used: ${data.q2_5} ${data.q2_5_other ? "(Other: " + data.q2_5_other + ")" : ""}`,
+        `2.6. Preference Rank (1-5): ChatGPT=${data.q2_6.chatgpt}, Gemini=${data.q2_6.gemini}, Canva=${data.q2_6.canva}, Firefly=${data.q2_6.firefly}, Other(${data.q2_6.otherName})=${data.q2_6.otherRank}`,
+        `2.7. Reason for using AI: ${data.q2_7}`,
+        `2.8. Percentage from AI: ${data.q2_8}`,
+        `2.9. Percentage original (NOT by AI): ${data.q2_9}`,
+        "",
+        "--- PART 1: SECTION 3 (REASONS FOR USING AI) ---",
+        `3.1. Motivations: ${data.q3_1.join(", ")} ${data.q3_1_other ? "(Other: " + data.q3_1_other + ")" : ""}`,
+        "",
+        "--- PART 2: FACTORS THAT INFLUENCE STUDENTS USING CHATGPT FOR ILLUSTRATION AND DESIGN ---",
+        `1. Years using AI: ${data.p2_1}`,
+        `2. Proficiency level: ${data.p2_2}`,
+        `3. Frequency: ${data.p2_3}`,
+        `4. Hours in a day: ${data.p2_4}`,
+        `5. Years using AI (choice): ${data.p2_5}`,
+        "",
+        "--- LIKERT SCALE RESPONSES (1=Strongly disagree, 2=Disagree, 3=Uncertain, 4=Agree, 5=Strongly Agree) ---"
+      ];
+
+      LIKERT_ITEMS.forEach((item) => {
+        lines.push(`${item.num}. [${item.theme}] ${item.stmt} -> Answer: ${data.likert[item.num]}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    // Offline localStorage Helpers
+    function loadRespondents() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveRespondents(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderHistoryAndQuota();
+    }
+
+    function renderHistoryAndQuota() {
+      const list = loadRespondents();
+      const count = list.length;
+      document.getElementById("respCount").textContent = count;
+      const badge = document.getElementById("quotaBadge");
+      badge.classList.toggle("full", count >= QUOTA_MAX);
+
+      const tbody = document.getElementById("historyTableBody");
+      tbody.innerHTML = "";
+      if (count === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#9bb0d1;">No completed &amp; downloaded respondents recorded yet (0 / 100).</td></tr>`;
+        return;
+      }
+
+      list.forEach((rec, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(rec.respondentName)}</td>
+          <td>${escapeHtml(rec.studentNumber)}</td>
+          <td>${escapeHtml(rec.course)} / ${escapeHtml(rec.year)}</td>
+          <td>${escapeHtml(rec.fileName)}</td>
+          <td>${escapeHtml(rec.timestamp)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Trigger Print dialog when clicking SVG button
+    document.getElementById("svgPrintBtn").addEventListener("click", () => {
+      if (!surveyValidated) {
+        openNeonDialog("Incomplete Answers", "Please answer it all the blanks left");
+        return;
+      }
+      window.print();
+    });
+
+    // Download All Answer Sheets + Survey Questionnaire named after Respondent's Full Name
+    document.getElementById("downloadAllBtn").addEventListener("click", () => {
+      if (!surveyValidated) {
+        openNeonDialog("Incomplete Answers", "Please answer it all the blanks left");
+        return;
+      }
+
+      const list = loadRespondents();
+      if (list.length >= QUOTA_MAX) {
+        openNeonDialog(
+          "Quota Reached (100 / 100)",
+          "Sakto na sa 100 respondents ang survey quota. Bawal nang mag-exceed sa 100!"
+        );
+        return;
+      }
+
+      const data = collectAnswers();
+      const cleanFullName = data.respondentName.replace(/[\\/:*?"<>|]+/g, "").trim() || "Respondent";
+      const fileName = `${cleanFullName} - Survey Questionnaire & Answer Sheet.txt`;
+      const timestampStr = new Date().toLocaleString();
+      const fullContent = formatFullDocumentText(data, timestampStr);
+
+      const blob = new Blob([fullContent], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      // Save permanently in offline localStorage history (only once per validated session download)
+      if (!lastRecordedRespondentId) {
+        const entryId = "resp_" + Date.now();
+        lastRecordedRespondentId = entryId;
+        list.push({
+          id: entryId,
+          respondentName: data.respondentName,
+          studentNumber: data.studentNumber,
+          course: data.course,
+          year: data.year,
+          fileName,
+          timestamp: timestampStr,
+          answers: data
+        });
+        saveRespondents(list);
+      }
+
+      const updatedCount = loadRespondents().length;
+      if (updatedCount >= QUOTA_MAX) {
+        openNeonDialog(
+          "100 / 100 Respondents Completed!",
+          `Good Job! Let’s proceed now unto your Physical Product in the next attraction of your title <strong>"${THESIS_TITLE}"</strong> for the final Thesis Capstone 2 Defense Project…`,
+          true
+        );
+      } else {
+        openNeonDialog(
+          "Downloaded & Saved Offline",
+          `Na-download na ang file na <strong>${escapeHtml(fileName)}</strong> at naka-save na nang permanente sa offline history.<br /><br />` +
+          `Current total: <strong>${updatedCount} / ${QUOTA_MAX}</strong> respondents. Hindi pa kumpleto ang 100-respondent quota hangga't hindi umaabot sa 100.`
+        );
+      }
+    });
+
+    // Researcher-Only Remove Respondent (Ian Patrick Batungbacal)
+    document.getElementById("removeRespondentBtn").addEventListener("click", () => {
+      const authName = document.getElementById("researcherAuthInput").value.trim().toLowerCase();
+      const allowedResearchers = ["ian patrick batungbacal", "ian patrick c. batungbacal"];
+
+      if (!allowedResearchers.includes(authName)) {
+        openNeonDialog(
+          "Access Denied — Researcher Only",
+          "Tanging si <strong>Ian Patrick Batungbacal</strong> (ang researcher) lamang ang puwedeng mag-remove ng respondent. Bawal ang pag-delete ng iba at permanenteng nakatago ang existing records."
+        );
+        return;
+      }
+
+      const idxInput = Number(document.getElementById("removeIndexInput").value);
+      const list = loadRespondents();
+      if (!Number.isInteger(idxInput) || idxInput < 1 || idxInput > list.length) {
+        openNeonDialog("Invalid Entry Number", "Maglagay ng valid na Entry # mula sa history table.");
+        return;
+      }
+
+      const removed = list.splice(idxInput - 1, 1)[0];
+      saveRespondents(list);
+      document.getElementById("removeIndexInput").value = "";
+      openNeonDialog(
+        "Respondent Removed by Researcher",
+        `Na-remove na ni Researcher <strong>Ian Patrick Batungbacal</strong> si <strong>${escapeHtml(removed.respondentName)}</strong>. Bagong total: <strong>${list.length} / ${QUOTA_MAX}</strong>.`
+      );
+    });
+
+    // VR HUD Mode Tilt Interaction
+    let vrEnabled = false;
+    document.getElementById("vrToggleBtn").addEventListener("click", (e) => {
+      vrEnabled = !vrEnabled;
+      document.body.classList.toggle("vr-active", vrEnabled);
+      e.target.textContent = `VR HUD Mode: ${vrEnabled ? "ON" : "OFF"}`;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!vrEnabled) return;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 6;
+      const ny = -(e.clientY / window.innerHeight - 0.5) * 4;
+      document.documentElement.style.setProperty("--vr-rx", `${ny.toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--vr-ry", `${nx.toFixed(2)}deg`);
+    });
+
+    // Page Buttons & History Jump
+    document.getElementById("prevPageBtn").addEventListener("click", () => goToPage(currentPage - 1));
+    document.getElementById("nextPageBtn").addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("jumpHistoryBtn").addEventListener("click", () => {
+      document.getElementById("historyCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Init
+    renderLikertTables();
+    renderPagePills();
+    attachPermanentAnswerLocking();
+    renderHistoryAndQuota();
+  </script>
+</body>
+</html>
